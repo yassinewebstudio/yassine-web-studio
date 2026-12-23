@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yassine Web Studio</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080e1c;color:#fff;font-family:Arial,sans-serif}
+button,a{font:inherit}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;background:#2563eb;color:white;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{filter:brightness(1.15)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 5%;background:#101a2e;position:sticky;top:0;z-index:5}
+.logo{font-size:clamp(18px,4vw,26px);font-weight:bold;color:#82baff;direction:ltr}
+.hero,.cover{background-position:center;background-size:cover;display:grid;place-content:center;text-align:center;padding:50px 20px}
+.hero{min-height:460px;background-image:linear-gradient(120deg,#071124dd,#0c2346bb),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85')}
+h1{font-size:clamp(36px,7vw,72px);line-height:1.25;margin:16px 0}
+h2{font-size:clamp(26px,5vw,40px);margin:10px 0 20px}
+p{line-height:1.8;color:#d5deec}
+section{max-width:1150px;margin:auto;padding:40px 18px}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
+.card{background:#142039;border:1px solid #304461;border-radius:20px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.pad{padding:20px}
+.tag{color:#a9caff;font-size:14px;letter-spacing:1px}
+footer{text-align:center;background:#101a2e;padding:30px}
+#restaurant{background:#f8f4ed;color:#29231e;min-height:100vh}
+#restaurant p{color:#5c534b}
+#restaurant header{background:#fffaf2;color:#29231e}
+#restaurant .logo{color:#80552d}
+.cover{min-height:420px;color:white}
+.cover p{color:white}
+#restaurant .btn,#restaurant button{background:#855b35}
+#restaurant .card{background:white;border-color:#e4d9cb}
+.food img{height:190px}
+.price{font-weight:bold;color:#855b35}
+.info{background:white;border:1px solid #e4d9cb;border-radius:16px;padding:18px;line-height:2}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:18px;background:#eee4d6}
+nav a{color:#52391f;text-decoration:none;font-weight:bold}
+dialog{border:0;border-radius:18px;padding:24px;width:90%;max-width:420px;color:#29231e;background:#fffaf2}
+dialog::backdrop{background:#0009}
+input,select{width:100%;padding:12px;margin:8px 0 16px;border:1px solid #b8afa5;border-radius:8px;font:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="studio">
+<header>
+<div class="logo">Yassine Web Studio</div>
+<button onclick="language()">English</button>
+</header>
+<div class="hero">
+<div class="tag">WEB DESIGN STUDIO</div>
+<h1 data-ar="مواقع تفتح شهية الزبناء" data-en="Websites That Make You Hungry"></h1>
+<p data-ar="نصمم مواقع احترافية للمطاعم والمقاهي، من عرض الأطباق إلى طلب الحجز."
+data-en="Professional restaurant and café websites, from food menus to table booking requests."></p>
+<div><a class="btn" href="#models" data-ar="شاهد النماذج" data-en="Explore demos"></a></div>
+</div>
+<section class="center">
+<h2 data-ar="خدماتنا" data-en="Our services"></h2>
+<div class="grid" id="services"></div>
+</section>
+<section id="models">
+<div class="center">
+<h2 data-ar="معرض المطاعم والمقاهي" data-en="Restaurant & Café Portfolio"></h2>
+<p data-ar="نماذج تجريبية مستقلة لتجربة التصميم."
+data-en="Independent concept demos to explore the designs."></p>
+</div>
+<div class="grid" id="cards"></div>
+</section>
+<footer>Yassine Web Studio</footer>
+</div>
+
+<div id="restaurant" hidden>
+<header>
+<button onclick="backStudio()" data-ar="← المعرض" data-en="← Portfolio"></button>
+<strong id="rLogo"></strong>
+<button onclick="language()">English</button>
+</header>
+<div class="cover" id="cover">
+<div class="tag" data-ar="نموذج تجريبي" data-en="Concept demo"></div>
+<h1 id="rName"></h1>
+<p id="rDesc"></p>
+<div><button onclick="openBooking()" data-ar="احجز طاولة" data-en="Book a table"></button></div>
+</div>
+<nav>
+<a href="#food" data-ar="قائمة الطعام" data-en="Menu"></a>
+<a href="#about" data-ar="عن المطعم" data-en="About"></a>
+<a href="#contact" data-ar="الموقع والتواصل" data-en="Location & contact"></a>
+</nav>
+<section id="food">
+<h2 data-ar="اكتشف أطباقنا" data-en="Explore our menu"></h2>
+<div class="grid" id="foodGrid"></div>
+</section>
+<section id="about">
+<h2 data-ar="نبذة عنا" data-en="About us"></h2>
+<p id="aboutText"></p>
+</section>
+<section id="contact">
+<h2 data-ar="معلومات المطعم" data-en="Restaurant information"></h2>
+<div class="grid">
+<div class="info">
+<strong data-ar="أوقات العمل" data-en="Opening hours"></strong>
+<div data-ar="كل يوم: 10:00 – 23:00" data-en="Daily: 10:00 – 23:00"></div>
+<strong data-ar="العنوان" data-en="Address"></strong>
+<div data-ar="أكادير، المغرب — عنوان تجريبي" data-en="Agadir, Morocco — demo location"></div>
+<strong data-ar="الهاتف" data-en="Phone"></strong>
+<div data-ar="يُضاف رقم المطعم عند تخصيص الموقع" data-en="Restaurant phone to be added"></div>
+</div>
+<div class="info">
+<strong data-ar="الحجز" data-en="Reservations"></strong>
+<p data-ar="جرّب نموذج طلب الحجز. لا يتم إرسال حجز حقيقي."
+data-en="Try the booking form. No real reservation is sent."></p>
+<button onclick="openBooking()" data-ar="طلب حجز" data-en="Request a table"></button>
+</div>
+</div>
+</section>
+<footer>Yassine Web Studio · Demo</footer>
+</div>
+
+<dialog id="booking">
+<h2 data-ar="طلب حجز تجريبي" data-en="Demo booking request"></h2>
+<form id="bookingForm">
+<label data-ar="الاسم" data-en="Name"></label>
+<input required id="guest" placeholder="Name">
+<label data-ar="التاريخ" data-en="Date"></label>
+<input required type="date" id="date">
+<label data-ar="الوقت" data-en="Time"></label>
+<input required type="time" id="time" min="10:00" max="23:00">
+<label data-ar="عدد الأشخاص" data-en="Guests"></label>
+<input required type="number" min="1" max="20" value="2" id="guests">
+<button type="submit" data-ar="تجربة الطلب" data-en="Try request"></button>
+<button type="button" onclick="document.getElementById('booking').close()" data-ar="إغلاق" data-en="Close"></button>
+</form>
+<p id="result"></p>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+let en=false,current=-1;
+const tr=(ar,english)=>en?english:ar;
+const img=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1200&q=85";
+const models=[
+{
+name:["دار الطاجين","Dar Tajine"],
+desc:["مطعم مغربي بأجواء أصيلة وأطباق تقليدية.","Authentic Moroccan dining and traditional dishes."],
+cover:"photo-1517248135467-4c7edcad34c4",
+food:[
+["طاجين الدجاج","Chicken Tajine",85,"photo-1547592180-85f542fbf487"],
+["كسكس","Couscous",70,"photo-1512058564366-18510be2db19"],
+["سلطة","Salad",35,"photo-1512621776951-a57141f2eefd"]]
+},
+{
+name:["قصر الذوق","Palace Dining"],
+desc:["تجربة عشاء راقية للمناسبات.","Elegant dining for special occasions."],
+cover:"photo-1414235077428-338989a2e8c0",
+food:[
+["طبق الشيف","Chef Special",180,"photo-1414235077428-338989a2e8c0"],
+["ستيك","Steak",220,"photo-1546833999-b9f581a1996d"],
+["حلوى","Dessert",55,"photo-1488477181946-6428a0291777"]]
+},
+{
+name:["برغر ستريت","Burger Street"],
+desc:["وجبات سريعة وقائمة برغر متنوعة.","Fast food with a varied burger menu."],
+cover:"photo-1568901346375-23c9450c58cd",
+food:[
+["برغر كلاسيكي","Classic Burger",55,"photo-1568901346375-23c9450c58cd"],
+["برغر الجبن","Cheeseburger",65,"photo-1550547660-d9450f859349"],
+["بطاطس","Fries",20,"photo-1573080496219-bb080dd4f877"]]
+},
+{
+name:["بيتزا روما","Pizza Roma"],
+desc:["بيتزا إيطالية بأطباق متنوعة.","Italian-inspired pizza and more."],
+cover:"photo-1513104890138-7c749659a591",
+food:[
+["مارغريتا","Margherita",60,"photo-1574071318508-1cdbab80d002"],
+["بيتزا خاصة","Special Pizza",80,"photo-1513104890138-7c749659a591"],
+["بيتزا الخضر","Vegetable Pizza",70,"photo-1571407970349-bc81e7e96d47"]]
+},
+{
+name:["كافيه بلوم","Bloom Café"],
+desc:["مقهى هادئ للقهوة والحلويات.","A cozy café for coffee and desserts."],
+cover:"photo-1509042239860-f550ce710b93",
+food:[
+["قهوة","Coffee",20,"photo-1509042239860-f550ce710b93"],
+["كرواسون","Croissant",25,"photo-1555507036-ab1f4038808a"],
+["كابتشينو","Cappuccino",30,"photo-1572442388796-11668a67e53d"]]
+},
+{
+name:["موج البحر","Ocean Wave"],
+desc:["مطعم متخصص في المأكولات البحرية.","A restaurant specializing in seafood."],
+cover:"photo-1519708227418-c8fd9a32b7a2",
+food:[
+["سمك مشوي","Grilled Fish",110,"photo-1519708227418-c8fd9a32b7a2"],
+["روبيان","Shrimp",130,"photo-1565680018434-b513d5e5fd47"],
+["طبق بحري","Seafood Platter",190,"photo-1559737558-2f5a35f4523b"]]
+}
+];
+function label(pair){return pair[en?1:0]}
+function render(){
+document.documentElement.lang=en?"en":"ar";
+document.documentElement.dir=en?"ltr":"rtl";
+document.querySelectorAll("[data-ar]").forEach(el=>{
+el.textContent=el.dataset[en?"en":"ar"];
+});
+document.querySelectorAll("header button").forEach(el=>{
+if(el.onclick===language)el.textContent=en?"العربية":"English";
+});
+$("services").innerHTML=[
+tr("تصميم مواقع المطاعم","Restaurant websites"),
+tr("تصميم مواقع المقاهي","Café websites"),
+tr("تطوير المواقع القديمة","Website redesign"),
+tr("قوائم طعام إلكترونية","Digital menus")
+].map(s=>`<div class="card pad"><h3>${s}</h3></div>`).join("");
+$("cards").innerHTML=models.map((m,i)=>`
+<div class="card">
+<img loading="lazy" src="${img(m.cover)}" alt="${label(m.name)}">
+<div class="pad">
+<h3>${label(m.name)}</h3>
+<p>${label(m.desc)}</p>
+<button onclick="showDemo(${i})">${tr("تجربة الموقع","View demo")}</button>
+</div></div>`).join("");
+if(current>=0)renderRestaurant();
+}
+function language(){en=!en;render()}
+function showDemo(i){
+current=i;
+$("studio").hidden=true;
+$("restaurant").hidden=false;
+renderRestaurant();
+window.scrollTo(0,0);
+}
+function renderRestaurant(){
+const m=models[current];
+$("rLogo").textContent=label(m.name);
+$("rName").textContent=label(m.name);
+$("rDesc").textContent=label(m.desc);
+$("aboutText").textContent=label(m.desc);
+$("cover").style.backgroundImage=
+`linear-gradient(#0005,#000a),url('${img(m.cover)}')`;
+$("foodGrid").innerHTML=m.food.map(d=>`
+<div class="card food">
+<img loading="lazy" src="${img(d[3])}" alt="${label(d)}">
+<div class="pad"><h3>${label(d)}</h3>
+<span class="price">${d[2]} MAD</span></div>
+</div>`).join("");
+}
+function backStudio(){
+current=-1;
+$("restaurant").hidden=true;
+$("studio").hidden=false;
+window.scrollTo(0,0);
+}
+function openBooking(){
+$("result").textContent="";
+$("date").min=new Date().toISOString().slice(0,10);
+$("booking").showModal();
+}
+$("bookingForm").addEventListener("submit",e=>{
+e.preventDefault();
+$("result").textContent=tr(
+"تمت تجربة النموذج فقط. لم يتم إرسال حجز حقيقي.",
+"Demo completed. No real booking was sent."
+);
+});
+render();
+</script>
+</body>
+</html>

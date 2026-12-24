@@ -32,6 +32,25 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:#999d92}.footer-row
 @media(max-width:420px){.hero-art{min-height:310px}.hero-art .food-card img{height:145px}.hero-art .shop-card img{height:100px}.card-info{padding:10px}.card-info b{font-size:15px}.lang{max-width:78px;font-size:12px}.nav{gap:7px}.demo-items{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
+
+.cinema{position:relative;min-height:470px;border-radius:28px;overflow:hidden;border:1px solid #ffffff30;background:#20231e;box-shadow:0 25px 65px #0007;isolation:isolate}
+.cinema-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;transform:scale(1.03)}
+.cinema-slide.active{opacity:1;animation:cinemaZoom 8s linear both}
+@keyframes cinemaZoom{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+.cinema-shade{position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 70%);pointer-events:none}
+.cinema-caption{position:absolute;bottom:42px;right:24px;left:24px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.cinema-caption strong{font:800 clamp(25px,4vw,44px) 'DM Sans',sans-serif;direction:ltr;color:white}
+.cinema-caption small{font-size:17px;color:white}.cinema-caption span{font:700 12px 'DM Sans',sans-serif;letter-spacing:2px;color:var(--lime)}
+.cinema-dots{position:absolute;bottom:16px;right:24px;display:flex;gap:6px}.cinema-dots i{width:18px;height:3px;background:#ffffff66;border-radius:4px}.cinema-dots i.active{background:var(--lime);width:30px}
+.wa-float{z-index:100;animation:waPulse 3s infinite}
+@keyframes waPulse{0%,100%{box-shadow:0 5px 20px #25d36655}50%{box-shadow:0 5px 28px #25d36699,0 0 0 7px #25d36618}}
+.wa-icon{width:22px;height:22px;fill:currentColor;vertical-align:middle;flex-shrink:0}
+.btn .wa-icon,.navcta .wa-icon{margin-inline-start:7px}
+.demo-location{margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:15px;background:#242721}
+.demo-social{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.demo-social a{padding:8px 12px;border:1px solid var(--line);border-radius:20px;color:var(--lime)}
+.demo-item img{height:145px}.demo-item div{line-height:1.6}.demo-dialog{overscroll-behavior:contain}
+@media(max-width:800px){.cinema{min-height:320px;margin:12px 0 0}.hero-grid{gap:22px}}
+@media(max-width:480px){.cinema{min-height:250px}.cinema-caption{right:16px;left:16px}.demo-items{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -39,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:#999d92}.footer-row
 <header><div class="wrap nav">
 <a class="logo" href="#home">YASSINE<span>.</span>STUDIO</a>
 <nav class="navlinks" id="navlinks"><a href="#work">أعمالنا</a><a href="#services">خدماتنا</a><a href="#why">لماذا نحن؟</a><a href="#process">طريقة العمل</a><a href="#contact">تواصل معنا</a></nav>
-<a class="navcta" href="https://wa.me/212710211875" target="_blank">ابدأ مشروعك ↗</a>
+<a class="navcta" href="https://wa.me/212710211875" target="_blank">ابدأ مشروعك <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2a13.8 13.8 0 0 0-12 20.6L2 30l7.7-2A14 14 0 1 0 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-4.5 1.2 1.2-4.4-.3-.4A11.5 11.5 0 1 1 16 27.5zm6.3-8.5c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2l-1 1.2c-.2.2-.4.3-.7.1-2-.9-3.4-1.8-4.8-4.1-.3-.5.3-.5.9-1.8.1-.2.1-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.4-1.4 3.3s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 2.5 1.1 3.5 1.2 4.8 1 .8-.1 2-1 2.3-1.9.3-.9.3-1.6.2-1.8z"/></svg></a>
 <select class="lang" id="lang" aria-label="Language"><option value="auto">🌐 Auto</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
 <button class="menu" id="menuBtn" aria-label="فتح القائمة">☰</button>
 </div></header>
@@ -49,15 +68,10 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:#999d92}.footer-row
 <div class="eyebrow"><span class="dot"></span> DIGITAL EXPERIENCES FOR LOCAL BRANDS</div>
 <h1>نحوّل مشروعك<br>إلى <em>تجربة رقمية</em><br>لا تُنسى.</h1>
 <p>نصمّم مواقع عصرية للمطاعم والمتاجر والمحلات التجارية، تجمع بين الصور المبهرة، تجربة استخدام سهلة، وتصميم يحوّل الزوار إلى زبائن.</p>
-<div class="hero-actions"><a class="btn" href="#contact">لنبنِ موقعك الآن <span>↗</span></a><a class="btn secondary" href="#work">اكتشف نماذج الأعمال</a></div>
+<div class="hero-actions"><a class="btn" href="#contact">لنبنِ موقعك الآن <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2a13.8 13.8 0 0 0-12 20.6L2 30l7.7-2A14 14 0 1 0 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-4.5 1.2 1.2-4.4-.3-.4A11.5 11.5 0 1 1 16 27.5zm6.3-8.5c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2l-1 1.2c-.2.2-.4.3-.7.1-2-.9-3.4-1.8-4.8-4.1-.3-.5.3-.5.9-1.8.1-.2.1-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.4-1.4 3.3s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 2.5 1.1 3.5 1.2 4.8 1 .8-.1 2-1 2.3-1.9.3-.9.3-1.6.2-1.8z"/></svg></a><a class="btn secondary" href="#work">اكتشف نماذج الأعمال</a></div>
 <div class="hero-note">تصميم مخصص · متوافق مع الهاتف · سريع وسهل الاستخدام</div>
 </div>
-<div class="hero-art reveal">
-<div class="float-card food-card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=85" alt="مطعم بتصميم أنيق"><div class="card-info"><span class="tag">RESTAURANT EXPERIENCE</span><b>Maison Gourmet</b><small>قائمة طعام · حجز · طلبات</small></div></div>
-<div class="float-card shop-card"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=85" alt="متجر أزياء عصري"><div class="card-info"><span class="tag">ONLINE STORE</span><b>ATELIER STORE</b><small>تسوّق بسهولة من أي مكان</small></div></div>
-<div class="spark">✳</div>
-</div>
-</div></div>
+<div class="cinema reveal"><div class="cinema-slide active" style="background-image:url(https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1400&amp;q=85)"></div><div class="cinema-slide " style="background-image:url(https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85)"></div><div class="cinema-slide " style="background-image:url(https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&amp;fit=crop&amp;w=1400&amp;q=85)"></div><div class="cinema-slide " style="background-image:url(https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&amp;fit=crop&amp;w=1400&amp;q=85)"></div><div class="cinema-shade"></div><div class="cinema-caption"><span>● SHOWCASE</span><strong id="cinemaName">Maison Gourmet</strong><small id="cinemaType">مطاعم ومقاهي</small></div><div class="cinema-dots"><i class="active"></i><i></i><i></i><i></i></div></div></div></div>
 <div class="stats"><div class="wrap stats-grid"><div class="stat"><strong>01</strong><span>تصميم خاص بهوية مشروعك</span></div><div class="stat"><strong>24/7</strong><span>مشروعك متاح لزبائنك دائماً</span></div><div class="stat"><strong>100%</strong><span>اهتمام بتجربة الهاتف</span></div></div></div>
 
 <section id="work"><div class="wrap">
@@ -98,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:#999d92}.footer-row
 <div class="steps"><div class="step reveal"><b>01</b><h3>نتعرف على مشروعك</h3><p>نفهم نشاطك، زبائنك، وما الذي تريد عرضه أو بيعه.</p></div><div class="step reveal"><b>02</b><h3>نضع التصميم</h3><p>نختار الشكل والألوان وطريقة عرض المحتوى.</p></div><div class="step reveal"><b>03</b><h3>نبني الموقع</h3><p>نجهز الصفحات والأقسام ووسائل التواصل.</p></div><div class="step reveal"><b>04</b><h3>نراجع ونسلّم</h3><p>نختبر الموقع على الهاتف والكمبيوتر قبل التسليم.</p></div></div>
 </div></section>
 
-<section class="cta" id="contact"><div class="wrap"><div class="cta-box reveal"><div><h2>مشروعك يستحق حضوراً<br>رقمياً يليق به.</h2><p>أخبرنا عن مطعمك أو متجرك، ولنبدأ ببناء موقعك.</p></div><a class="btn" href="https://wa.me/212710211875?text=السلام%20عليكم،%20أريد%20تصميم%20موقع%20لمشروعي" target="_blank">تواصل عبر WhatsApp ↗</a></div></div></section>
+<section class="cta" id="contact"><div class="wrap"><div class="cta-box reveal"><div><h2>مشروعك يستحق حضوراً<br>رقمياً يليق به.</h2><p>أخبرنا عن مطعمك أو متجرك، ولنبدأ ببناء موقعك.</p></div><a class="btn" href="https://wa.me/212710211875?text=السلام%20عليكم،%20أريد%20تصميم%20موقع%20لمشروعي" target="_blank">تواصل عبر WhatsApp <svg class="wa-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2a13.8 13.8 0 0 0-12 20.6L2 30l7.7-2A14 14 0 1 0 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-4.5 1.2 1.2-4.4-.3-.4A11.5 11.5 0 1 1 16 27.5zm6.3-8.5c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2l-1 1.2c-.2.2-.4.3-.7.1-2-.9-3.4-1.8-4.8-4.1-.3-.5.3-.5.9-1.8.1-.2.1-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.4-1.4 3.3s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 2.5 1.1 3.5 1.2 4.8 1 .8-.1 2-1 2.3-1.9.3-.9.3-1.6.2-1.8z"/></svg></a></div></div></section>
 </main>
 <a class="wa-float" href="https://wa.me/212710211875?text=السلام%20عليكم،%20أريد%20تصميم%20موقع" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2a13.8 13.8 0 0 0-12 20.6L2 30l7.7-2A14 14 0 1 0 16 2zm0 25.5c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-4.5 1.2 1.2-4.4-.3-.4A11.5 11.5 0 1 1 16 27.5zm6.3-8.5c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2l-1 1.2c-.2.2-.4.3-.7.1-2-.9-3.4-1.8-4.8-4.1-.3-.5.3-.5.9-1.8.1-.2.1-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.4.4-1.4 1.4-1.4 3.3s1.4 3.7 1.6 4c.2.3 2.8 4.3 6.8 6 2.5 1.1 3.5 1.2 4.8 1 .8-.1 2-1 2.3-1.9.3-.9.3-1.6.2-1.8z"/></svg></a>
 <dialog id="demo" class="demo-dialog"><div class="demo-head"><strong id="demoTitle"></strong><button id="closeDemo" aria-label="Close">✕</button></div><div id="demoContent"></div></dialog>
@@ -156,16 +170,21 @@ Object.assign(dict,{
 'نختبر الموقع على الهاتف والكمبيوتر قبل التسليم.':['We test on phones and computers before delivery.','Nous testons sur mobile et ordinateur avant livraison.'],
 'أخبرنا عن مطعمك أو متجرك، ولنبدأ ببناء موقعك.':['Tell us about your restaurant or shop and let’s get started.','Parlez-nous de votre restaurant ou boutique et commençons.'],
 'طبق اليوم':['Dish of the day','Plat du jour'],'بيتزا':['Pizza','Pizza'],'حلوى':['Dessert','Dessert'],'ملابس':['Clothing','Vêtements'],'حقيبة':['Bag','Sac'],'أحذية':['Shoes','Chaussures'],'قهوة':['Coffee','Café'],'كرواسون':['Croissant','Croissant'],'منتج':['Product','Produit'],'إكسسوارات':['Accessories','Accessoires'],'ديكور':['Decor','Décoration']});
+Object.assign(dict,{'سلطة':['Salad','Salade'],'برغر':['Burger','Burger'],'عصير':['Juice','Jus'],'قميص':['Shirt','Chemise']});
 const original=[];const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(walker.nextNode()){let n=walker.currentNode;if(!n.parentElement.closest('script,style,select,dialog,svg')&&dict[n.textContent.trim()])original.push([n,n.textContent,n.textContent.trim()]);}
 function setLang(v){let l=v==='auto'?(navigator.language||'ar').slice(0,2):v;if(!['ar','en','fr'].includes(l))l='en';document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';original.forEach(([n,raw,k])=>{n.textContent=l==='ar'?raw:raw.replace(k,dict[k][l==='en'?0:1]);});}
-langSelect.value=localStorage.getItem('studioLang')||'auto';setLang(langSelect.value);langSelect.addEventListener('change',()=>{localStorage.setItem('studioLang',langSelect.value);setLang(langSelect.value)});
+langSelect.value='auto';try{langSelect.value=localStorage.getItem('studioLang')||'auto';}catch(e){}setLang(langSelect.value);langSelect.addEventListener('change',()=>{try{localStorage.setItem('studioLang',langSelect.value);}catch(e){}setLang(langSelect.value)});
 const demos=[
-{title:'Maison Gourmet',items:[['طبق اليوم','120 MAD','photo-1547592180-85f173990554'],['بيتزا','85 MAD','photo-1513104890138-7c749659a591'],['حلوى','45 MAD','photo-1551024506-0bccd828d307']]},
-{title:'Atelier Fashion',items:[['ملابس','199 MAD','photo-1529139574466-a303027c1d8b'],['حقيبة','149 MAD','photo-1553062407-98eeb64c6a62'],['أحذية','249 MAD','photo-1542291026-7eec264c27ff']]},
-{title:'Daily Cup Café',items:[['قهوة','25 MAD','photo-1509042239860-f550ce710b93'],['كرواسون','20 MAD','photo-1555507036-ab1f4038808a'],['حلوى','35 MAD','photo-1578985545062-69928b1d9587']]},
-{title:'Urban Market',items:[['منتج','99 MAD','photo-1602143407151-7111542de6e8'],['إكسسوارات','79 MAD','photo-1503602642458-232111445657'],['ديكور','129 MAD','photo-1494438639946-1ebd1d20bf85']]}
+{title:'Maison Gourmet',items:[['طبق اليوم','120 MAD','photo-1547592180-85f173990554'],['بيتزا','85 MAD','photo-1513104890138-7c749659a591'],['حلوى','45 MAD','photo-1551024506-0bccd828d307'],['سلطة','55 MAD','photo-1512621776951-a57141f2eefd'],['برغر','75 MAD','photo-1568901346375-23c9450c58cd'],['عصير','30 MAD','photo-1600271886742-f049cd451bba']]},
+{title:'Atelier Fashion',items:[['ملابس','199 MAD','photo-1529139574466-a303027c1d8b'],['حقيبة','149 MAD','photo-1553062407-98eeb64c6a62'],['أحذية','249 MAD','photo-1542291026-7eec264c27ff'],['قميص','129 MAD','photo-1521572163474-6864f9cf17ab'],['ملابس','219 MAD','photo-1483985988355-763728e1935b'],['إكسسوارات','99 MAD','photo-1523275335684-37898b6baf30']]},
+{title:'Daily Cup Café',items:[['قهوة','25 MAD','photo-1509042239860-f550ce710b93'],['كرواسون','20 MAD','photo-1555507036-ab1f4038808a'],['حلوى','35 MAD','photo-1578985545062-69928b1d9587'],['عصير','30 MAD','photo-1600271886742-f049cd451bba'],['قهوة','28 MAD','photo-1514432324607-a09d9b4aefdd'],['حلوى','40 MAD','photo-1563729784474-d77dbb933a9e']]},
+{title:'Urban Market',items:[['منتج','99 MAD','photo-1602143407151-7111542de6e8'],['إكسسوارات','79 MAD','photo-1503602642458-232111445657'],['ديكور','129 MAD','photo-1494438639946-1ebd1d20bf85'],['منتج','89 MAD','photo-1542291026-7eec264c27ff'],['ديكور','149 MAD','photo-1484101403633-562f891dc89a'],['إكسسوارات','69 MAD','photo-1523275335684-37898b6baf30']]}
 ];
-const dialog=document.getElementById('demo');document.querySelectorAll('.demo-open').forEach((b,i)=>b.addEventListener('click',()=>{const d=demos[i],l=document.documentElement.lang;const t=k=>l==='ar'?k:(dict[k]||[k,k])[l==='en'?0:1];document.getElementById('demoTitle').textContent=d.title;const cover=b.closest('.work').querySelector('img').src;document.getElementById('demoContent').innerHTML=`<img class="demo-cover" src="${cover}" alt=""><div class="demo-body"><h2>${d.title}</h2><p>${t('نموذج توضيحي')}</p><div class="demo-details"><span>◷ ${t('مفتوح يومياً')} 09:00 – 22:00</span><span>📍 Agadir, Morocco</span></div><h3>${t('الأسعار')}</h3><div class="demo-items">${d.items.map(x=>`<div class="demo-item"><img src="https://images.unsplash.com/${x[2]}?auto=format&fit=crop&w=500&q=80" alt=""><div><b>${t(x[0])}</b><br>${x[1]}</div></div>`).join('')}</div><p>Instagram · Facebook · Google Maps</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/212710211875">${t('اتصل بنا')}</a></div>`;dialog.showModal();}));
+const slides=[...document.querySelectorAll('.cinema-slide')],dots=[...document.querySelectorAll('.cinema-dots i')];
+let slideIndex=0;
+function nextSlide(){slideIndex=(slideIndex+1)%slides.length;slides.forEach((x,i)=>x.classList.toggle('active',i===slideIndex));dots.forEach((x,i)=>x.classList.toggle('active',i===slideIndex));document.getElementById('cinemaName').textContent=demos[slideIndex].title;document.getElementById('cinemaType').textContent=document.querySelectorAll('.work-label')[slideIndex].textContent;}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(nextSlide,6500);
+const dialog=document.getElementById('demo');document.querySelectorAll('.demo-open').forEach((b,i)=>b.addEventListener('click',()=>{const d=demos[i],l=document.documentElement.lang;const t=k=>l==='ar'?k:(dict[k]||[k,k])[l==='en'?0:1];document.getElementById('demoTitle').textContent=d.title;const cover=b.closest('.work').querySelector('img').src;document.getElementById('demoContent').innerHTML=`<img class="demo-cover" src="${cover}" alt=""><div class="demo-body"><h2>${d.title}</h2><p>${t('نموذج توضيحي')}</p><div class="demo-details"><span>◷ ${t('مفتوح يومياً')} 09:00 – 22:00</span><span>📍 Agadir, Morocco</span></div><h3>${t('الأسعار')}</h3><div class="demo-items">${d.items.map(x=>`<div class="demo-item"><img src="https://images.unsplash.com/${x[2]}?auto=format&fit=crop&w=500&q=80" alt=""><div><b>${t(x[0])}</b><br>${x[1]}</div></div>`).join('')}</div><div class="demo-location"><b>${t('الموقع')}</b><p>Agadir, Morocco · ${t('نموذج توضيحي')}</p><a href="https://www.google.com/maps/search/?api=1&query=Agadir%2C+Morocco" target="_blank" rel="noopener">Google Maps ↗</a></div><div class="demo-social"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook ↗</a></div><a class="btn" target="_blank" rel="noopener" href="https://wa.me/212710211875">${t('اتصل بنا')}</a></div>`;dialog.showModal();}));
 document.getElementById('closeDemo').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 </script>
 </body></html>

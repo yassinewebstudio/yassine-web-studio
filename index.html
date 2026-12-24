@@ -26,15 +26,21 @@ section{padding:86px 0}.section-head{text-align:center;max-width:720px;margin:0 
 .cta{background:radial-gradient(circle at 10% 10%,#2756a155,transparent 40%),linear-gradient(120deg,#142846,#101a2d);border:1px solid #345078;border-radius:26px;padding:48px;text-align:center}.cta h2{font-size:clamp(27px,4vw,42px);margin:0 0 10px}.cta p{color:#c4d1e4;line-height:1.9;margin:0 auto 22px;max-width:650px}
 .faq{max-width:850px;margin:auto}.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 20px;margin:10px 0}.faq summary{cursor:pointer;font-weight:800}.faq p{color:var(--muted);line-height:1.9;margin-bottom:0}
 footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted)}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-row strong{color:white}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.wa-float{position:fixed;bottom:20px;left:20px;z-index:30;background:#20c875;color:#052414;border-radius:50px;padding:13px 18px;font-weight:900;box-shadow:0 12px 35px #0007;display:flex;align-items:center;gap:8px}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lang{max-width:170px;font-size:13px}.storefront-section{background:#0b1423}.store-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}.store-demo{overflow:hidden;border:1px solid var(--line);border-radius:22px;background:#101b2e;box-shadow:0 18px 45px #0003}.store-cover{height:190px;position:relative}.store-cover img{width:100%;height:100%;object-fit:cover}.store-cover span{position:absolute;bottom:12px;right:12px;background:#07101ddd;border:1px solid #ffffff35;border-radius:30px;padding:6px 12px;font-size:11px;letter-spacing:1px}.store-content{padding:20px}.store-brand{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.store-brand b{font-size:17px;letter-spacing:.5px}.store-brand small{color:var(--cyan)}.store-content>p{color:var(--muted);font-size:13px;line-height:1.8;min-height:48px}.mini-products{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.mini-products>div{min-width:0;background:#172640;border:1px solid #2b405f;border-radius:12px;overflow:hidden;padding-bottom:9px}.mini-products img{width:100%;height:86px;object-fit:cover;display:block}.mini-products b,.mini-products strong{display:block;padding:5px 7px;font-size:11px;line-height:1.5}.mini-products strong{color:var(--cyan);font-size:12px}.store-meta{display:grid;gap:7px;color:#d4dfef;font-size:12px;padding:13px 0;border-top:1px solid var(--line)}.store-social{display:flex;gap:7px;flex-wrap:wrap;margin:5px 0 16px}.store-social span{border:1px solid #385477;color:#c8d8ef;border-radius:20px;padding:5px 9px;font-size:10px}.store-cta{display:block;text-align:center;border-radius:11px;background:linear-gradient(135deg,#3478e8,#6157d9);padding:11px;color:#fff;font-weight:800;font-size:13px}.sample-note{text-align:center;color:#91a2bc;font-size:12px;margin:22px auto 0;line-height:1.8}
+
 @media(max-width:900px){.nav{display:none}.menu{display:block}.services{grid-template-columns:repeat(2,1fr)}.portfolio{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr}.why-image{min-height:320px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.store-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.store-grid{grid-template-columns:1fr}.lang{max-width:145px;padding:8px 7px;font-size:11px}.mini-products img{height:105px}}
 @media(max-width:560px){.header{min-height:66px}.brand{font-size:17px}.actions .btn{padding:9px 12px;font-size:12px}.hero{min-height:610px}.hero-content{padding:65px 0}.hero p{font-size:15px}.hero-buttons .btn{width:100%}section{padding:65px 0}.services,.portfolio,.steps{grid-template-columns:1fr}.project-img{height:210px}.stats{gap:8px}.stat{padding:15px 8px}.stat strong{font-size:22px}.benefits{grid-template-columns:1fr}.cta{padding:30px 18px}.footer-row{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="container header">
 <a class="brand" href="#">YASSINE <span>WEB</span> STUDIO</a>
-<nav class="nav"><a href="#services">خدماتنا</a><a href="#portfolio">نماذج الأعمال</a><a href="#why">لماذا نحن؟</a><a href="#steps">طريقة العمل</a><a href="#contact">تواصل معنا</a></nav>
-<div class="actions"><button class="lang" id="langBtn" onclick="toggleLang()">English</button><a class="btn" href="https://wa.me/212710211875" target="_blank" rel="noopener">اطلب موقعك</a><button class="menu" onclick="document.querySelector('.nav').style.display=document.querySelector('.nav').style.display==='flex'?'none':'flex'">☰</button></div>
+<nav class="nav"><a href="#services">خدماتنا</a><a href="#portfolio">نماذج الأعمال</a><a href="#storefronts">شكل المتاجر</a><a href="#why">لماذا نحن؟</a><a href="#steps">طريقة العمل</a><a href="#contact">تواصل معنا</a></nav>
+<div class="actions"><label class="sr-only" for="languageSelect">لغة الموقع</label><select class="lang" id="languageSelect" aria-label="اختيار لغة الموقع"><option value="auto">تلقائي حسب الهاتف</option><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select><a class="btn" href="https://wa.me/212710211875" target="_blank" rel="noopener" data-i18n="order">اطلب موقعك</a><button class="menu" onclick="document.querySelector('.nav').style.display=document.querySelector('.nav').style.display==='flex'?'none':'flex'">☰</button></div>
 </div></div>
 <main>
 <section class="hero"><div class="container"><div class="hero-content">
@@ -70,6 +76,17 @@ footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted)}.foote
 <article class="project" data-category="service"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="ديكور داخلي"><span class="project-tag">ديكور وأثاث</span></div><div class="project-body"><h3>Casa Design</h3><p>معرض صور للمشاريع، أنواع الخدمات، نبذة عن الشركة وطلب استشارة.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20موقع%20ديكور" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
 <article class="project" data-category="service"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85" alt="نادي رياضي"><span class="project-tag">رياضة ولياقة</span></div><div class="project-body"><h3>Peak Fitness</h3><p>التعريف بالنادي، الحصص، الاشتراكات، صور القاعة ومعلومات التسجيل.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20موقع%20نادي%20رياضي" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
 </div></div></section></div>
+
+<section id="storefronts" class="storefront-section"><div class="container">
+<div class="section-head"><div class="kicker">LIVE STORE CONCEPTS</div><h2>شوف كيفاش يقدر يبان موقع المحل ديالك</h2><p>نماذج توضيحية مستوحاة من المتاجر العالمية: واجهة المحل، المنتجات، الأثمنة، أوقات العمل، التوصيل والتواصل الاجتماعي. جميع الأسماء والأثمنة أمثلة قابلة للتعديل حسب نشاطك.</p></div>
+<div class="store-grid">
+<article class="store-demo"><div class="store-cover"><img loading="lazy" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="واجهة متجر أزياء راق"><span>FASHION BOUTIQUE</span></div><div class="store-content"><div class="store-brand"><b>MAISON ÉLÉGANCE</b><small>أناقة كل يوم</small></div><p>ملابس نسائية ورجالية مختارة بعناية، تشكيلات جديدة كل أسبوع.</p><div class="mini-products"><div><img loading="lazy" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=400&q=80" alt="حذاء رياضي"><b>حذاء عصري</b><strong>349 درهم</strong></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=400&q=80" alt="ملابس أنيقة"><b>قميص أنيق</b><strong>229 درهم</strong></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=400&q=80" alt="حقيبة يد"><b>حقيبة يد</b><strong>399 درهم</strong></div></div><div class="store-meta"><span>🕒 10:00–20:00</span><span>🚚 توصيل 24–48 ساعة</span><span>📍 أكادير، المغرب</span></div><div class="store-social"><span>Instagram</span><span>Facebook</span><span>TikTok</span></div><a class="store-cta" href="https://wa.me/212710211875?text=بغيت%20نموذج%20متجر%20ملابس" target="_blank" rel="noopener">اطلب متجراً مشابهاً ←</a></div></article>
+<article class="store-demo"><div class="store-cover"><img loading="lazy" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85" alt="واجهة مطعم عصري"><span>RESTAURANT</span></div><div class="store-content"><div class="store-brand"><b>LE JARDIN</b><small>مذاق يجمعنا</small></div><p>مطعم عصري بقائمة مصورة، أطباق اليوم، الحجز والطلبات.</p><div class="mini-products"><div><img loading="lazy" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=400&q=80" alt="سلطة طازجة"><b>سلطة طازجة</b><strong>55 درهم</strong></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80" alt="برغر"><b>برغر الدار</b><strong>79 درهم</strong></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=400&q=80" alt="طبق رئيسي"><b>طبق اليوم</b><strong>89 درهم</strong></div></div><div class="store-meta"><span>🕒 12:00–23:00</span><span>🛵 طلبات وتوصيل</span><span>📍 وسط أكادير</span></div><div class="store-social"><span>Instagram</span><span>Facebook</span><span>Google Maps</span></div><a class="store-cta" href="https://wa.me/212710211875?text=بغيت%20نموذج%20موقع%20مطعم" target="_blank" rel="noopener">اطلب موقعاً لمطعمك ←</a></div></article>
+<article class="store-demo"><div class="store-cover"><img loading="lazy" src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=85" alt="متجر إلكترونيات"><span>TECH STORE</span></div><div class="store-content"><div class="store-brand"><b>NOVA TECH</b><small>التكنولوجيا ببساطة</small></div><p>أجهزة وإكسسوارات مع المواصفات، الضمان، الثمن وطلب الاستشارة.</p><div class="mini-products"><div><img loading="lazy" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80" alt="سماعات لاسلكية"><b>سماعات لاسلكية</b><strong>249 درهم</strong></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80" alt="ساعة ذكية"><b>ساعة ذكية</b><strong>499 درهم</strong></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=400&q=80" alt="هاتف ذكي"><b>هاتف ذكي</b><strong>1,899 درهم</strong></div></div><div class="store-meta"><span>🕒 09:30–19:30</span><span>🛡️ ضمان حسب المنتج</span><span>📍 أكادير، المغرب</span></div><div class="store-social"><span>Instagram</span><span>Facebook</span><span>YouTube</span></div><a class="store-cta" href="https://wa.me/212710211875?text=بغيت%20نموذج%20متجر%20إلكترونيات" target="_blank" rel="noopener">اطلب متجراً إلكترونياً ←</a></div></article>
+</div>
+<p class="sample-note">ملاحظة: الأثمنة، العناوين، أوقات العمل وروابط الشبكات الاجتماعية المعروضة تجريبية فقط، ويتم تعويضها بالمعلومات الحقيقية ديال كل زبون قبل النشر.</p>
+</div></section>
+
 <section id="why"><div class="container why">
 <div class="why-image"><img loading="lazy" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=85" alt="فريق يعمل على تصميم موقع"></div>
 <div class="why-copy"><div class="kicker">WHY YASSINE WEB STUDIO</div><h2>موقعك هو واجهة مشروعك أمام العالم</h2><p>الزبون كيبغي يلقى المعلومة بسرعة: شنو كتبيع؟ شحال الثمن؟ فين كاين المحل؟ وكيفاش يتواصل معاك؟ كنرتبو هادشي في تصميم واضح وجذاب.</p>
@@ -95,16 +112,60 @@ document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',(
  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
  const f=btn.dataset.filter;document.querySelectorAll('.project').forEach(card=>card.hidden=!(f==='all'||card.dataset.category===f));
 }));
-let english=false;
-function toggleLang(){
- english=!english;
- document.getElementById('langBtn').textContent=english?'العربية':'English';
- if(english){
-  document.documentElement.lang='en';document.documentElement.dir='ltr';
-  alert('The English version will be added in the next update. This preview is currently in Arabic.');
-  document.documentElement.lang='ar';document.documentElement.dir='rtl';english=false;
-  document.getElementById('langBtn').textContent='English';
+
+const translations={
+ ar:{
+  order:"اطلب موقعك",services:"خدماتنا",portfolio:"نماذج الأعمال",storefronts:"شكل المتاجر",why:"لماذا نحن؟",steps:"طريقة العمل",contact:"تواصل معنا",
+  heroTitle:'حوّل مشروعك إلى <em>واجهة رقمية</em> تخطف الأنظار',heroText:"نصمم مواقع عصرية وسريعة للمتاجر والمطاعم والمقاهي والخدمات. خلي زبناءك يكتاشفوا مشروعك، يشوفوا منتجاتك، ويتواصلوا معاك بسهولة من أي جهاز.",
+  heroButton:"اكتشف نماذجنا",heroWhatsapp:"تحدث معنا عبر WhatsApp",servicesTitle:"خدماتنا",portfolioTitle:"نماذج لمختلف أنواع المشاريع",storeTitle:"شوف كيفاش يقدر يبان موقع المحل ديالك",
+  whyTitle:"موقعك هو واجهة مشروعك أمام العالم",stepsTitle:"كيفاش كنخدمو معاك؟",contactTitle:"واش واجد تطوّر مشروعك؟"
+ },
+ fr:{
+  order:"Créer mon site",services:"Services",portfolio:"Nos réalisations",storefronts:"Aperçu des boutiques",why:"Pourquoi nous ?",steps:"Notre méthode",contact:"Contact",
+  heroTitle:'Transformez votre activité en <em>vitrine digitale</em> remarquable',heroText:"Nous créons des sites modernes et rapides pour les boutiques, restaurants, cafés et prestataires. Présentez vos produits et facilitez le contact avec vos clients sur tous les appareils.",
+  heroButton:"Voir nos modèles",heroWhatsapp:"Contactez-nous sur WhatsApp",servicesTitle:"Nos services",portfolioTitle:"Des modèles pour chaque activité",storeTitle:"Découvrez l’apparence possible de votre boutique",
+  whyTitle:"Votre site est la vitrine de votre activité",stepsTitle:"Comment travaillons-nous ?",contactTitle:"Prêt à développer votre activité ?"
+ },
+ en:{
+  order:"Build my website",services:"Services",portfolio:"Portfolio",storefronts:"Store previews",why:"Why choose us?",steps:"Our process",contact:"Contact",
+  heroTitle:'Turn your business into a <em>standout digital storefront</em>',heroText:"We build modern, fast websites for shops, restaurants, cafés and service businesses. Showcase products, explain your offer and help customers contact you from any device.",
+  heroButton:"Explore examples",heroWhatsapp:"Chat on WhatsApp",servicesTitle:"Our services",portfolioTitle:"Website concepts for different businesses",storeTitle:"See how your business website could look",
+  whyTitle:"Your website is your business’s digital storefront",stepsTitle:"How we work with you",contactTitle:"Ready to grow your business?"
  }
+};
+const originalText={
+ ar:{},
+ fr:{},
+ en:{}
+};
+function detectLanguage(){
+ const raw=(navigator.languages&&navigator.languages[0]||navigator.language||"ar").toLowerCase();
+ if(raw.startsWith("fr"))return "fr";
+ if(raw.startsWith("en"))return "en";
+ return "ar";
 }
+function setLanguage(choice){
+ const lang=choice==="auto"?detectLanguage():choice;
+ const t=translations[lang]||translations.ar;
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ const nav=document.querySelectorAll(".nav a");
+ const navKeys=["services","portfolio","storefronts","why","steps","contact"];
+ nav.forEach((el,i)=>{if(t[navKeys[i]])el.textContent=t[navKeys[i]];});
+ const heroTitle=document.querySelector(".hero h1");if(heroTitle)heroTitle.innerHTML=t.heroTitle;
+ const heroText=document.querySelector(".hero-content>p");if(heroText)heroText.textContent=t.heroText;
+ const heroLinks=document.querySelectorAll(".hero-buttons a");if(heroLinks[0])heroLinks[0].innerHTML=t.heroButton+" <span>←</span>";if(heroLinks[1])heroLinks[1].textContent=t.heroWhatsapp;
+ const order=document.querySelector('[data-i18n="order"]');if(order)order.textContent=t.order;
+ const heads=document.querySelectorAll(".section-head h2");
+ if(heads[0])heads[0].textContent=t.servicesTitle;
+ if(heads[1])heads[1].textContent=t.portfolioTitle;
+ const storeHead=document.querySelector("#storefronts .section-head h2");if(storeHead)storeHead.textContent=t.storeTitle;
+ const whyHead=document.querySelector("#why h2");if(whyHead)whyHead.textContent=t.whyTitle;
+ const stepsHead=document.querySelector("#steps .section-head h2");if(stepsHead)stepsHead.textContent=t.stepsTitle;
+ const contactHead=document.querySelector("#contact h2");if(contactHead)contactHead.textContent=t.contactTitle;
+ document.querySelectorAll("[data-static-ar]").forEach(el=>{el.textContent=el.getAttribute("data-static-ar");});
+}
+const languageSelect=document.getElementById("languageSelect");
+languageSelect.addEventListener("change",()=>setLanguage(languageSelect.value));
+setLanguage("auto");
 </script>
 </body></html>

@@ -1,271 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yassine Web Studio</title>
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Yassine Web Studio — تصميم مواقع احترافية للمتاجر والمطاعم والمشاريع في المغرب.">
+<title>Yassine Web Studio | نصنع حضورك الرقمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#080e1c;color:#fff;font-family:Arial,sans-serif}
-button,a{font:inherit}
-button,.btn{cursor:pointer;border:0;border-radius:12px;padding:13px 20px;background:#2563eb;color:white;text-decoration:none;display:inline-block}
-button:hover,.btn:hover{filter:brightness(1.15)}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 5%;background:#101a2e;position:sticky;top:0;z-index:5}
-.logo{font-size:clamp(18px,4vw,26px);font-weight:bold;color:#82baff;direction:ltr}
-.hero,.cover{background-position:center;background-size:cover;display:grid;place-content:center;text-align:center;padding:50px 20px}
-.hero{min-height:460px;background-image:linear-gradient(120deg,#071124dd,#0c2346bb),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85')}
-h1{font-size:clamp(36px,7vw,72px);line-height:1.25;margin:16px 0}
-h2{font-size:clamp(26px,5vw,40px);margin:10px 0 20px}
-p{line-height:1.8;color:#d5deec}
-section{max-width:1150px;margin:auto;padding:40px 18px}
-.center{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
-.card{background:#142039;border:1px solid #304461;border-radius:20px;overflow:hidden}
-.card img{width:100%;height:220px;object-fit:cover;display:block}
-.pad{padding:20px}
-.tag{color:#a9caff;font-size:14px;letter-spacing:1px}
-footer{text-align:center;background:#101a2e;padding:30px}
-#restaurant{background:#f8f4ed;color:#29231e;min-height:100vh}
-#restaurant p{color:#5c534b}
-#restaurant header{background:#fffaf2;color:#29231e}
-#restaurant .logo{color:#80552d}
-.cover{min-height:420px;color:white}
-.cover p{color:white}
-#restaurant .btn,#restaurant button{background:#855b35}
-#restaurant .card{background:white;border-color:#e4d9cb}
-.food img{height:190px}
-.price{font-weight:bold;color:#855b35}
-.info{background:white;border:1px solid #e4d9cb;border-radius:16px;padding:18px;line-height:2}
-nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:18px;background:#eee4d6}
-nav a{color:#52391f;text-decoration:none;font-weight:bold}
-dialog{border:0;border-radius:18px;padding:24px;width:90%;max-width:420px;color:#29231e;background:#fffaf2}
-dialog::backdrop{background:#0009}
-input,select{width:100%;padding:12px;margin:8px 0 16px;border:1px solid #b8afa5;border-radius:8px;font:inherit}
-[hidden]{display:none!important}
+:root{--bg:#080d18;--panel:#111b2d;--panel2:#16243b;--line:#263752;--text:#f7f9ff;--muted:#aebbd0;--blue:#4b8cff;--cyan:#61d8e8;--gold:#e8bd76;--green:#20c875}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.container{width:min(1160px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:#080d18eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.header{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:21px;font-weight:900;direction:ltr;letter-spacing:-.5px;color:#fff}.brand span{color:var(--cyan)}.nav{display:flex;align-items:center;gap:25px;color:#d5deec;font-size:14px}.nav a:hover{color:var(--cyan)}.actions{display:flex;align-items:center;gap:10px}.lang,.menu{border:1px solid var(--line);background:var(--panel);color:white;border-radius:12px;padding:9px 14px}.menu{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:13px;padding:13px 21px;background:linear-gradient(135deg,var(--blue),#6558df);color:white;font-weight:800;box-shadow:0 10px 30px #356bdb35;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn-outline{background:transparent;border:1px solid #56739c;box-shadow:none}.btn-green{background:var(--green);box-shadow:0 10px 28px #20c87525}
+.hero{position:relative;overflow:hidden;min-height:650px;display:grid;align-items:center;background:linear-gradient(90deg,#070d18f2 0%,#091326df 48%,#0913268c 100%),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:#3478ff20;filter:blur(80px);top:0;left:-100px}.hero-content{position:relative;max-width:760px;padding:85px 0}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-weight:800;letter-spacing:1px;font-size:13px}.eyebrow:before{content:"";width:28px;height:2px;background:var(--cyan)}h1{font-size:clamp(38px,6vw,72px);line-height:1.25;margin:18px 0;font-weight:900;letter-spacing:-1.5px}h1 em{font-style:normal;color:var(--cyan)}.hero p{font-size:18px;color:#d3dced;line-height:2;max-width:650px}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.trustline{display:flex;gap:22px;flex-wrap:wrap;margin-top:38px;color:#c2cee0;font-size:13px}.trustline span:before{content:"✓";color:var(--cyan);font-weight:900;margin-left:7px}
+section{padding:86px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 38px}.kicker{color:var(--cyan);font-size:13px;font-weight:800;letter-spacing:1px}.section-head h2{font-size:clamp(28px,4vw,43px);margin:8px 0 10px}.section-head p{color:var(--muted);line-height:1.9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-38px;position:relative;z-index:2}.stat{background:linear-gradient(145deg,#172641,#101a2d);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}.stat strong{display:block;font-size:26px;color:var(--cyan)}.stat small{color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.service{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s}.service:hover{transform:translateY(-5px);border-color:#5687c8}.service-icon{width:48px;height:48px;border-radius:14px;background:#263f66;display:grid;place-items:center;font-size:24px;margin-bottom:15px}.service h3{margin:0 0 8px;font-size:18px}.service p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.portfolio-wrap{background:linear-gradient(180deg,#0c1423,#0a101d)}.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:28px}.filter{background:#111c2f;border:1px solid var(--line);color:#dce6f5;border-radius:30px;padding:9px 17px}.filter.active,.filter:hover{background:#2d65bc;border-color:#4b8cff;color:#fff}.portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.project{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}.project:hover{transform:translateY(-5px);box-shadow:0 18px 45px #0005}.project[hidden]{display:none}.project-img{height:220px;position:relative;overflow:hidden}.project-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.project:hover img{transform:scale(1.06)}.project-tag{position:absolute;top:14px;right:14px;background:#07101dcc;border:1px solid #ffffff30;padding:6px 11px;border-radius:30px;font-size:12px}.project-body{padding:19px}.project-body h3{margin:0 0 5px;font-size:19px}.project-body p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.8}.project-link{color:var(--cyan);font-weight:800;font-size:14px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.why-image{min-height:430px;border-radius:24px;overflow:hidden;position:relative}.why-image img{width:100%;height:100%;position:absolute;object-fit:cover}.why-copy h2{font-size:clamp(28px,4vw,42px);line-height:1.4;margin:12px 0}.why-copy>p{color:var(--muted);line-height:2}.benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:25px 0}.benefit{border-right:3px solid var(--cyan);padding:3px 13px}.benefit strong{display:block}.benefit small{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:18px}.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#2a4c7d;color:#fff;margin-bottom:14px}.step h3{margin:0 0 7px}.step p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.cta{background:radial-gradient(circle at 10% 10%,#2756a155,transparent 40%),linear-gradient(120deg,#142846,#101a2d);border:1px solid #345078;border-radius:26px;padding:48px;text-align:center}.cta h2{font-size:clamp(27px,4vw,42px);margin:0 0 10px}.cta p{color:#c4d1e4;line-height:1.9;margin:0 auto 22px;max-width:650px}
+.faq{max-width:850px;margin:auto}.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 20px;margin:10px 0}.faq summary{cursor:pointer;font-weight:800}.faq p{color:var(--muted);line-height:1.9;margin-bottom:0}
+footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted)}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-row strong{color:white}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.wa-float{position:fixed;bottom:20px;left:20px;z-index:30;background:#20c875;color:#052414;border-radius:50px;padding:13px 18px;font-weight:900;box-shadow:0 12px 35px #0007;display:flex;align-items:center;gap:8px}
+@media(max-width:900px){.nav{display:none}.menu{display:block}.services{grid-template-columns:repeat(2,1fr)}.portfolio{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr}.why-image{min-height:320px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.header{min-height:66px}.brand{font-size:17px}.actions .btn{padding:9px 12px;font-size:12px}.hero{min-height:610px}.hero-content{padding:65px 0}.hero p{font-size:15px}.hero-buttons .btn{width:100%}section{padding:65px 0}.services,.portfolio,.steps{grid-template-columns:1fr}.project-img{height:210px}.stats{gap:8px}.stat{padding:15px 8px}.stat strong{font-size:22px}.benefits{grid-template-columns:1fr}.cta{padding:30px 18px}.footer-row{justify-content:center;text-align:center}}
 </style>
 </head>
 <body>
-<div id="studio">
-<header>
-<div class="logo">Yassine Web Studio</div>
-<button onclick="language()">English</button>
-</header>
-<div class="hero">
-<div class="tag">WEB DESIGN STUDIO</div>
-<h1 data-ar="مواقع تفتح شهية الزبناء" data-en="Websites That Make You Hungry"></h1>
-<p data-ar="نصمم مواقع احترافية للمطاعم والمقاهي، من عرض الأطباق إلى طلب الحجز."
-data-en="Professional restaurant and café websites, from food menus to table booking requests."></p>
-<div><a class="btn" href="#models" data-ar="شاهد النماذج" data-en="Explore demos"></a></div>
+<div class="topbar"><div class="container header">
+<a class="brand" href="#">YASSINE <span>WEB</span> STUDIO</a>
+<nav class="nav"><a href="#services">خدماتنا</a><a href="#portfolio">نماذج الأعمال</a><a href="#why">لماذا نحن؟</a><a href="#steps">طريقة العمل</a><a href="#contact">تواصل معنا</a></nav>
+<div class="actions"><button class="lang" id="langBtn" onclick="toggleLang()">English</button><a class="btn" href="https://wa.me/212710211875" target="_blank" rel="noopener">اطلب موقعك</a><button class="menu" onclick="document.querySelector('.nav').style.display=document.querySelector('.nav').style.display==='flex'?'none':'flex'">☰</button></div>
+</div></div>
+<main>
+<section class="hero"><div class="container"><div class="hero-content">
+<div class="eyebrow">WEB DESIGN · DIGITAL EXPERIENCE</div>
+<h1>حوّل مشروعك إلى <em>واجهة رقمية</em> تخطف الأنظار</h1>
+<p>نصمم مواقع عصرية وسريعة للمتاجر والمطاعم والمقاهي والخدمات. خلي زبناءك يكتاشفوا مشروعك، يشوفوا منتجاتك، ويتواصلوا معاك بسهولة من أي جهاز.</p>
+<div class="hero-buttons"><a class="btn" href="#portfolio">اكتشف نماذجنا <span>←</span></a><a class="btn btn-outline" href="https://wa.me/212710211875" target="_blank" rel="noopener">تحدث معنا عبر WhatsApp</a></div>
+<div class="trustline"><span>تصميم متجاوب مع الهاتف</span><span>واجهة سهلة الاستعمال</span><span>تواصل مباشر مع الزبناء</span></div>
+</div></div></section>
+<div class="container stats">
+<div class="stat"><strong>تصميم مخصص</strong><small>حسب هوية مشروعك</small></div><div class="stat"><strong>Mobile First</strong><small>تجربة ممتازة على الهاتف</small></div><div class="stat"><strong>SEO Ready</strong><small>بنية صديقة لمحركات البحث</small></div><div class="stat"><strong>WhatsApp</strong><small>تواصل سريع ومباشر</small></div>
 </div>
-<section class="center">
-<h2 data-ar="خدماتنا" data-en="Our services"></h2>
-<div class="grid" id="services"></div>
-</section>
-<section id="models">
-<div class="center">
-<h2 data-ar="معرض المطاعم والمقاهي" data-en="Restaurant & Café Portfolio"></h2>
-<p data-ar="نماذج تجريبية مستقلة لتجربة التصميم."
-data-en="Independent concept demos to explore the designs."></p>
+<section id="services"><div class="container"><div class="section-head"><div class="kicker">WHAT WE CREATE</div><h2>حلول رقمية لمشروعك</h2><p>من أول فكرة حتى إطلاق الموقع، كنركزو على تصميم أنيق ومعلومات واضحة وتجربة كتسهّل على الزبون ياخذ القرار.</p></div>
+<div class="services">
+<div class="service"><div class="service-icon">🛍️</div><h3>مواقع المتاجر</h3><p>عرض المنتجات، الصور، الأثمنة، التصنيفات وطرق الطلب والتواصل.</p></div>
+<div class="service"><div class="service-icon">🍽️</div><h3>المطاعم والمقاهي</h3><p>قائمة الطعام، صور الأطباق، أوقات العمل، الموقع وطلبات الحجز.</p></div>
+<div class="service"><div class="service-icon">💼</div><h3>مواقع الشركات والخدمات</h3><p>تعريف احترافي بالخدمات، فريق العمل، الأعمال السابقة وطلب عرض سعر.</p></div>
+<div class="service"><div class="service-icon">📱</div><h3>تطوير وتحسين المواقع</h3><p>تجديد الواجهة، تحسين السرعة، ترتيب المحتوى وتجربة الهاتف.</p></div>
+</div></div></section>
+<div class="portfolio-wrap" id="portfolio"><section><div class="container">
+<div class="section-head"><div class="kicker">SELECTED CONCEPTS</div><h2>نماذج لمختلف أنواع المشاريع</h2><p>أفكار تصميم توضيحية باش تتخيل كيفاش يقدر يبان موقع مشروعك. الصور والأسماء والأثمنة داخل النماذج أمثلة قابلة للتغيير.</p></div>
+<div class="filters">
+<button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="shop">متاجر</button><button class="filter" data-filter="food">مطاعم ومقاهي</button><button class="filter" data-filter="service">خدمات</button>
 </div>
-<div class="grid" id="cards"></div>
-</section>
-<footer>Yassine Web Studio</footer>
-</div>
-
-<div id="restaurant" hidden>
-<header>
-<button onclick="backStudio()" data-ar="← المعرض" data-en="← Portfolio"></button>
-<strong id="rLogo"></strong>
-<button onclick="language()">English</button>
-</header>
-<div class="cover" id="cover">
-<div class="tag" data-ar="نموذج تجريبي" data-en="Concept demo"></div>
-<h1 id="rName"></h1>
-<p id="rDesc"></p>
-<div><button onclick="openBooking()" data-ar="احجز طاولة" data-en="Book a table"></button></div>
-</div>
-<nav>
-<a href="#food" data-ar="قائمة الطعام" data-en="Menu"></a>
-<a href="#about" data-ar="عن المطعم" data-en="About"></a>
-<a href="#contact" data-ar="الموقع والتواصل" data-en="Location & contact"></a>
-</nav>
-<section id="food">
-<h2 data-ar="اكتشف أطباقنا" data-en="Explore our menu"></h2>
-<div class="grid" id="foodGrid"></div>
-</section>
-<section id="about">
-<h2 data-ar="نبذة عنا" data-en="About us"></h2>
-<p id="aboutText"></p>
-</section>
-<section id="contact">
-<h2 data-ar="معلومات المطعم" data-en="Restaurant information"></h2>
-<div class="grid">
-<div class="info">
-<strong data-ar="أوقات العمل" data-en="Opening hours"></strong>
-<div data-ar="كل يوم: 10:00 – 23:00" data-en="Daily: 10:00 – 23:00"></div>
-<strong data-ar="العنوان" data-en="Address"></strong>
-<div data-ar="أكادير، المغرب — عنوان تجريبي" data-en="Agadir, Morocco — demo location"></div>
-<strong data-ar="الهاتف" data-en="Phone"></strong>
-<div data-ar="يُضاف رقم المطعم عند تخصيص الموقع" data-en="Restaurant phone to be added"></div>
-</div>
-<div class="info">
-<strong data-ar="الحجز" data-en="Reservations"></strong>
-<p data-ar="جرّب نموذج طلب الحجز. لا يتم إرسال حجز حقيقي."
-data-en="Try the booking form. No real reservation is sent."></p>
-<button onclick="openBooking()" data-ar="طلب حجز" data-en="Request a table"></button>
-</div>
-</div>
-</section>
-<footer>Yassine Web Studio · Demo</footer>
-</div>
-
-<dialog id="booking">
-<h2 data-ar="طلب حجز تجريبي" data-en="Demo booking request"></h2>
-<form id="bookingForm">
-<label data-ar="الاسم" data-en="Name"></label>
-<input required id="guest" placeholder="Name">
-<label data-ar="التاريخ" data-en="Date"></label>
-<input required type="date" id="date">
-<label data-ar="الوقت" data-en="Time"></label>
-<input required type="time" id="time" min="10:00" max="23:00">
-<label data-ar="عدد الأشخاص" data-en="Guests"></label>
-<input required type="number" min="1" max="20" value="2" id="guests">
-<button type="submit" data-ar="تجربة الطلب" data-en="Try request"></button>
-<button type="button" onclick="document.getElementById('booking').close()" data-ar="إغلاق" data-en="Close"></button>
-</form>
-<p id="result"></p>
-</dialog>
-
+<div class="portfolio">
+<article class="project" data-category="shop"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85" alt="متجر أزياء"><span class="project-tag">متجر أزياء</span></div><div class="project-body"><h3>Maison Élégance</h3><p>متجر ملابس راقٍ مع تصنيفات، صور المنتجات، تفاصيل المقاسات وطلب عبر واتساب.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20متجر%20أزياء" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="shop"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="متجر مواد غذائية"><span class="project-tag">متجر مواد غذائية</span></div><div class="project-body"><h3>Fresh Market</h3><p>عرض الخضر والفواكه والمنتجات اليومية مع عروض خاصة ومعلومات التوصيل.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20متجر%20مواد%20غذائية" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="shop"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85" alt="متجر إلكترونيات وإكسسوارات"><span class="project-tag">إلكترونيات وإكسسوارات</span></div><div class="project-body"><h3>Nova Tech</h3><p>كتالوج منظم للأجهزة والإكسسوارات، مواصفات واضحة وصور جذابة لكل منتج.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20متجر%20إلكترونيات" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="food"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85" alt="مطعم راق"><span class="project-tag">مطعم راقٍ</span></div><div class="project-body"><h3>Le Jardin</h3><p>قائمة أطباق مصورة، نبذة عن المطعم، أوقات العمل ومعلومات الحجز.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20موقع%20مطعم" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="food"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=85" alt="مقهى مختص"><span class="project-tag">مقهى مختص</span></div><div class="project-body"><h3>Bloom Café</h3><p>هوية دافئة للمقهى مع قائمة المشروبات والحلويات وموقع المحل.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20موقع%20مقهى" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="food"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="مطعم وجبات سريعة"><span class="project-tag">وجبات سريعة</span></div><div class="project-body"><h3>Burger House</h3><p>عروض الوجبات، صور البرغر، الأسعار وطريقة سهلة لطلب الوجبة.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20مطعم%20وجبات%20سريعة" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="shop"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=85" alt="متجر عناية وجمال"><span class="project-tag">جمال وعناية</span></div><div class="project-body"><h3>Glow Beauty</h3><p>متجر منتجات العناية والتجميل مع أقسام واضحة وتفاصيل كل منتج.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20متجر%20تجميل" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="service"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" alt="ديكور داخلي"><span class="project-tag">ديكور وأثاث</span></div><div class="project-body"><h3>Casa Design</h3><p>معرض صور للمشاريع، أنواع الخدمات، نبذة عن الشركة وطلب استشارة.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20موقع%20ديكور" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+<article class="project" data-category="service"><div class="project-img"><img loading="lazy" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85" alt="نادي رياضي"><span class="project-tag">رياضة ولياقة</span></div><div class="project-body"><h3>Peak Fitness</h3><p>التعريف بالنادي، الحصص، الاشتراكات، صور القاعة ومعلومات التسجيل.</p><a class="project-link" href="https://wa.me/212710211875?text=أريد%20نموذج%20موقع%20نادي%20رياضي" target="_blank">أريد تصميماً مشابهاً ←</a></div></article>
+</div></div></section></div>
+<section id="why"><div class="container why">
+<div class="why-image"><img loading="lazy" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=85" alt="فريق يعمل على تصميم موقع"></div>
+<div class="why-copy"><div class="kicker">WHY YASSINE WEB STUDIO</div><h2>موقعك هو واجهة مشروعك أمام العالم</h2><p>الزبون كيبغي يلقى المعلومة بسرعة: شنو كتبيع؟ شحال الثمن؟ فين كاين المحل؟ وكيفاش يتواصل معاك؟ كنرتبو هادشي في تصميم واضح وجذاب.</p>
+<div class="benefits"><div class="benefit"><strong>تصميم متجاوب</strong><small>مناسب للهاتف والكمبيوتر</small></div><div class="benefit"><strong>هوية خاصة</strong><small>ألوان وصور تناسب نشاطك</small></div><div class="benefit"><strong>معلومات منظمة</strong><small>الخدمات والمنتجات والتواصل</small></div><div class="benefit"><strong>دعوة واضحة للتواصل</strong><small>واتساب وطلب عرض سعر</small></div></div>
+<a class="btn" href="https://wa.me/212710211875" target="_blank">ناقش مشروعك معنا</a></div>
+</div></section>
+<section id="steps"><div class="container"><div class="section-head"><div class="kicker">OUR PROCESS</div><h2>كيفاش كنخدمو معاك؟</h2><p>خطوات بسيطة وواضحة من أول تواصل حتى تسليم الموقع.</p></div>
+<div class="steps"><div class="step"><b>01</b><h3>كنسمعو للفكرة</h3><p>كنفهمو نوع النشاط والزبناء والهدف من الموقع.</p></div><div class="step"><b>02</b><h3>كنحضرو التصميم</h3><p>كنختارو الألوان والصور والأقسام المناسبة لهوية المشروع.</p></div><div class="step"><b>03</b><h3>كنطورو الموقع</h3><p>كنبنو صفحات واضحة ومتجاوبة وكنراجعو التفاصيل.</p></div><div class="step"><b>04</b><h3>الإطلاق والتسليم</h3><p>كنراجعو الموقع معاك وكنوجدو المعلومات النهائية قبل النشر.</p></div></div>
+</div></section>
+<section><div class="container"><div class="section-head"><div class="kicker">FAQ</div><h2>أسئلة كتهم أصحاب المشاريع</h2></div><div class="faq">
+<details><summary>واش الموقع كيخدم مزيان فالهاتف؟</summary><p>نعم، كنصممو الواجهة باش تتكيف مع الهاتف والتابليت والحاسوب.</p></details>
+<details><summary>واش نقدر نعرض المنتجات والأثمنة والصور؟</summary><p>نعم، نقدروا ننظمو المنتجات أو الخدمات في أقسام مع الصور والوصف والأثمنة اللي كتزودنا بها.</p></details>
+<details><summary>واش الزبون يقدر يتواصل معايا من الموقع؟</summary><p>نعم، يمكن إضافة زر WhatsApp وروابط الاتصال ومعلومات المحل حسب البيانات اللي كتقدم.</p></details>
+<details><summary>شحال ثمن تصميم الموقع؟</summary><p>الثمن كيتحدد حسب عدد الصفحات والخصائص والمحتوى المطلوب. تواصل معنا باش نعرفو احتياجات المشروع ونقترحو عرض مناسب.</p></details>
+</div></div></section>
+<section id="contact"><div class="container"><div class="cta"><div class="kicker">LET'S BUILD SOMETHING GREAT</div><h2>واش واجد تطوّر مشروعك؟</h2><p>صيفط لينا فكرة مشروعك، نوع المتجر أو الخدمة، وشنو بغيتي يكون فالموقع. نناقشو معاك التصميم المناسب.</p><a class="btn btn-green" href="https://wa.me/212710211875?text=السلام%20عليكم،%20بغيت%20موقع%20احترافي%20لمشروعي" target="_blank" rel="noopener">تواصل معنا عبر WhatsApp · 0710211875</a></div></div></section>
+</main>
+<footer><div class="container footer-row"><div><strong>YASSINE WEB STUDIO</strong><div>تصميم مواقع كتخلي مشروعك يبان باحترافية.</div></div><div class="footer-links"><a href="#services">خدماتنا</a><a href="#portfolio">النماذج</a><a href="#contact">تواصل معنا</a></div><div>© <span id="year"></span> Yassine Web Studio</div></div></footer>
+<a class="wa-float" href="https://wa.me/212710211875" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">◉ WhatsApp</a>
 <script>
-const $=id=>document.getElementById(id);
-let en=false,current=-1;
-const tr=(ar,english)=>en?english:ar;
-const img=id=>"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=1200&q=85";
-const models=[
-{
-name:["دار الطاجين","Dar Tajine"],
-desc:["مطعم مغربي بأجواء أصيلة وأطباق تقليدية.","Authentic Moroccan dining and traditional dishes."],
-cover:"photo-1517248135467-4c7edcad34c4",
-food:[
-["طاجين الدجاج","Chicken Tajine",85,"photo-1547592180-85f542fbf487"],
-["كسكس","Couscous",70,"photo-1512058564366-18510be2db19"],
-["سلطة","Salad",35,"photo-1512621776951-a57141f2eefd"]]
-},
-{
-name:["قصر الذوق","Palace Dining"],
-desc:["تجربة عشاء راقية للمناسبات.","Elegant dining for special occasions."],
-cover:"photo-1414235077428-338989a2e8c0",
-food:[
-["طبق الشيف","Chef Special",180,"photo-1414235077428-338989a2e8c0"],
-["ستيك","Steak",220,"photo-1546833999-b9f581a1996d"],
-["حلوى","Dessert",55,"photo-1488477181946-6428a0291777"]]
-},
-{
-name:["برغر ستريت","Burger Street"],
-desc:["وجبات سريعة وقائمة برغر متنوعة.","Fast food with a varied burger menu."],
-cover:"photo-1568901346375-23c9450c58cd",
-food:[
-["برغر كلاسيكي","Classic Burger",55,"photo-1568901346375-23c9450c58cd"],
-["برغر الجبن","Cheeseburger",65,"photo-1550547660-d9450f859349"],
-["بطاطس","Fries",20,"photo-1573080496219-bb080dd4f877"]]
-},
-{
-name:["بيتزا روما","Pizza Roma"],
-desc:["بيتزا إيطالية بأطباق متنوعة.","Italian-inspired pizza and more."],
-cover:"photo-1513104890138-7c749659a591",
-food:[
-["مارغريتا","Margherita",60,"photo-1574071318508-1cdbab80d002"],
-["بيتزا خاصة","Special Pizza",80,"photo-1513104890138-7c749659a591"],
-["بيتزا الخضر","Vegetable Pizza",70,"photo-1571407970349-bc81e7e96d47"]]
-},
-{
-name:["كافيه بلوم","Bloom Café"],
-desc:["مقهى هادئ للقهوة والحلويات.","A cozy café for coffee and desserts."],
-cover:"photo-1509042239860-f550ce710b93",
-food:[
-["قهوة","Coffee",20,"photo-1509042239860-f550ce710b93"],
-["كرواسون","Croissant",25,"photo-1555507036-ab1f4038808a"],
-["كابتشينو","Cappuccino",30,"photo-1572442388796-11668a67e53d"]]
-},
-{
-name:["موج البحر","Ocean Wave"],
-desc:["مطعم متخصص في المأكولات البحرية.","A restaurant specializing in seafood."],
-cover:"photo-1519708227418-c8fd9a32b7a2",
-food:[
-["سمك مشوي","Grilled Fish",110,"photo-1519708227418-c8fd9a32b7a2"],
-["روبيان","Shrimp",130,"photo-1565680018434-b513d5e5fd47"],
-["طبق بحري","Seafood Platter",190,"photo-1559737558-2f5a35f4523b"]]
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.project').forEach(card=>card.hidden=!(f==='all'||card.dataset.category===f));
+}));
+let english=false;
+function toggleLang(){
+ english=!english;
+ document.getElementById('langBtn').textContent=english?'العربية':'English';
+ if(english){
+  document.documentElement.lang='en';document.documentElement.dir='ltr';
+  alert('The English version will be added in the next update. This preview is currently in Arabic.');
+  document.documentElement.lang='ar';document.documentElement.dir='rtl';english=false;
+  document.getElementById('langBtn').textContent='English';
+ }
 }
-];
-function label(pair){return pair[en?1:0]}
-function render(){
-document.documentElement.lang=en?"en":"ar";
-document.documentElement.dir=en?"ltr":"rtl";
-document.querySelectorAll("[data-ar]").forEach(el=>{
-el.textContent=el.dataset[en?"en":"ar"];
-});
-document.querySelectorAll("header button").forEach(el=>{
-if(el.onclick===language)el.textContent=en?"العربية":"English";
-});
-$("services").innerHTML=[
-tr("تصميم مواقع المطاعم","Restaurant websites"),
-tr("تصميم مواقع المقاهي","Café websites"),
-tr("تطوير المواقع القديمة","Website redesign"),
-tr("قوائم طعام إلكترونية","Digital menus")
-].map(s=>`<div class="card pad"><h3>${s}</h3></div>`).join("");
-$("cards").innerHTML=models.map((m,i)=>`
-<div class="card">
-<img loading="lazy" src="${img(m.cover)}" alt="${label(m.name)}">
-<div class="pad">
-<h3>${label(m.name)}</h3>
-<p>${label(m.desc)}</p>
-<button onclick="showDemo(${i})">${tr("تجربة الموقع","View demo")}</button>
-</div></div>`).join("");
-if(current>=0)renderRestaurant();
-}
-function language(){en=!en;render()}
-function showDemo(i){
-current=i;
-$("studio").hidden=true;
-$("restaurant").hidden=false;
-renderRestaurant();
-window.scrollTo(0,0);
-}
-function renderRestaurant(){
-const m=models[current];
-$("rLogo").textContent=label(m.name);
-$("rName").textContent=label(m.name);
-$("rDesc").textContent=label(m.desc);
-$("aboutText").textContent=label(m.desc);
-$("cover").style.backgroundImage=
-`linear-gradient(#0005,#000a),url('${img(m.cover)}')`;
-$("foodGrid").innerHTML=m.food.map(d=>`
-<div class="card food">
-<img loading="lazy" src="${img(d[3])}" alt="${label(d)}">
-<div class="pad"><h3>${label(d)}</h3>
-<span class="price">${d[2]} MAD</span></div>
-</div>`).join("");
-}
-function backStudio(){
-current=-1;
-$("restaurant").hidden=true;
-$("studio").hidden=false;
-window.scrollTo(0,0);
-}
-function openBooking(){
-$("result").textContent="";
-$("date").min=new Date().toISOString().slice(0,10);
-$("booking").showModal();
-}
-$("bookingForm").addEventListener("submit",e=>{
-e.preventDefault();
-$("result").textContent=tr(
-"تمت تجربة النموذج فقط. لم يتم إرسال حجز حقيقي.",
-"Demo completed. No real booking was sent."
-);
-});
-render();
 </script>
-</body>
-</html>
+</body></html>
